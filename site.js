@@ -1,4 +1,5 @@
 const papers = [
+  ['All', 'ICLR 2027 Submission', 'View submission on OpenReview', 'https://openreview.net/forum?id=ruus1Sc1Uq'],
   ['Vision', 'Pattern Recognition 2027 · Online', 'Fuse Any Focus: Multi-focus Image Fusion via Focal Plane Segmentation', 'https://www.sciencedirect.com/science/article/pii/S0031320326022181'],
   ['Time series', 'Neural Networks 2027 · Online', 'UniVQ: Vector Quantization is Effective for Unified Time Series Forecasting', 'https://www.sciencedirect.com/science/article/pii/S0893608026011597'],
   ['Vision', 'Neural Networks 2027 · Online', 'Vision Transformers Need Zoomer: Efficient ViT with Categorical Attention Prior-Guided Zoom Adapter', 'https://www.sciencedirect.com/science/article/pii/S089360802600972X'],
