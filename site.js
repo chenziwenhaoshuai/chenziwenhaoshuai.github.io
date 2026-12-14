@@ -13,8 +13,12 @@ const papers = [
   ['Time series', 'Signal, Image and Video Processing', 'AutoDS: A De-Stationary Transformer Method for Lithium-Ion Battery Remaining Useful Life Prediction']
 ];
 
-const filters = document.querySelectorAll('button');
-function render(topic) {
+const filters = document.querySelectorAll('#filters button');
+const language = document.querySelector('#language');
+const translated = document.querySelectorAll('[data-zh]');
+for (const element of translated) element.dataset.en = element.textContent;
+let topic = 'All';
+function render() {
   const list = document.querySelector('#list');
   list.replaceChildren();
   for (const [area, venue, title, url] of papers) {
@@ -22,16 +26,38 @@ function render(topic) {
     const link = document.createElement('a');
     link.href = url || 'https://scholar.google.com/scholar?q=' + encodeURIComponent(title);
     const label = document.createElement('small');
-    label.textContent = venue;
+    label.textContent = document.documentElement.lang === 'zh-CN'
+      ? venue.replace('Submission', '投稿').replace('Online', '已上线').replace('Time series', '时间序列')
+      : venue;
     const arrow = document.createElement('span');
     arrow.textContent = '↗';
     link.append(label, title, arrow);
     list.append(link);
   }
-  for (const button of filters) button.setAttribute('aria-pressed', button.textContent === topic);
+  for (const button of filters) button.setAttribute('aria-pressed', button.dataset.en === topic);
 }
-for (const button of filters) button.onclick = () => render(button.textContent);
-render('All');
+for (const button of filters) {
+  button.onclick = () => {
+    topic = button.dataset.en;
+    render();
+  };
+}
+function setLanguage(lang) {
+  const chinese = lang === 'zh-CN';
+  document.documentElement.lang = lang;
+  language.textContent = chinese ? 'English' : '中文';
+  language.lang = chinese ? 'en' : 'zh-CN';
+  for (const element of translated) element.textContent = chinese ? element.dataset.zh : element.dataset.en;
+  for (const intro of document.querySelectorAll('article p')) intro.hidden = intro.lang !== lang;
+  render();
+}
+language.onclick = () => {
+  setLanguage(language.lang);
+  try { localStorage.setItem('language', document.documentElement.lang); } catch { /* Storage disabled */ }
+};
+let initialLanguage = 'en';
+try { if (localStorage.getItem('language') === 'zh-CN') initialLanguage = 'zh-CN'; } catch { /* Storage disabled */ }
+setLanguage(initialLanguage);
 
 const canvas = document.querySelector('canvas');
 const ctx = canvas.getContext('2d');

@@ -29,6 +29,9 @@ button { padding:8px 15px }
 h3 { margin:10px 0; font-size:22px }
 @media(max-width:800px){
   header,.heading { flex-direction:column; align-items:start; gap:16px }
+  header { position:relative }
+  #language { position:absolute; right:0; top:26px }
+  #filters button { padding:8px 10px }
   nav { font-size:14px; gap:18px }
   article { padding:40px 0 210px }
   canvas { width:112%; height:220px; top:auto }
