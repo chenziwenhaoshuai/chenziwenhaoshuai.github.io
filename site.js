@@ -58,39 +58,3 @@ language.onclick = () => {
 let initialLanguage = 'en';
 try { if (localStorage.getItem('language') === 'zh-CN') initialLanguage = 'zh-CN'; } catch { /* Storage disabled */ }
 setLanguage(initialLanguage);
-
-const canvas = document.querySelector('canvas');
-const ctx = canvas.getContext('2d');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-function draw(time) {
-  const width = canvas.clientWidth;
-  const height = canvas.clientHeight;
-  ctx.clearRect(0, 0, width, height);
-  const phase = time / 2600;
-  const start = innerWidth > 800 ? 0.19 : 0;
-  for (let row = 0; row < 64; row++) {
-    const depth = row / 64;
-    ctx.beginPath();
-    ctx.strokeStyle = `hsla(${218 - depth * 65},95%,68%,${0.25 + depth * 0.55})`;
-    for (let i = 0; i <= 240; i++) {
-      const x = i / 240;
-      const envelope = Math.sin(Math.PI * x) ** 2;
-      const wave = Math.sin(12*x + phase + depth*4) + 0.4*Math.cos(21*x - phase + depth*6);
-      const y = 0.35 + depth*0.32 + envelope*wave*0.21;
-      ctx.lineTo(width*(start + x*(1-start)), height*y);
-    }
-    ctx.stroke();
-  }
-  if (!reduced.matches) frame = requestAnimationFrame(draw);
-}
-let frame;
-function resize() {
-  cancelAnimationFrame(frame);
-  const scale = Math.min(devicePixelRatio, 2);
-  canvas.width = canvas.clientWidth * scale;
-  canvas.height = canvas.clientHeight * scale;
-  ctx.scale(scale, scale);
-  draw(0);
-}
-new ResizeObserver(resize).observe(canvas);
-reduced.addEventListener('change', resize);

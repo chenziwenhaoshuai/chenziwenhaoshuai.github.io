@@ -1,21 +1,20 @@
 :root { --mint:#68f6cb; --line:#283239; color-scheme:dark }
 * { box-sizing:border-box }
 body { margin:auto; width:min(88%,1120px); background:#080d12; color:#f5fafc; font:16px 'DM Sans','Segoe UI',sans-serif }
-header,footer,.heading,nav,header a,article div,#filters { display:flex; align-items:center; justify-content:space-between; gap:24px }
+header,footer,.heading,nav,header a,article>div,#filters { display:flex; align-items:center; justify-content:space-between; gap:24px }
 header,footer { padding:24px 0; font-size:15px }
 header>a { font-weight:700; gap:12px; font-size:19px }
 img { width:42px; height:42px; border-radius:50%; object-fit:cover; object-position:top }
 a { color:inherit; text-decoration:none }
 a:hover,span,small,section>a { color:var(--mint) }
 article { position:relative; isolation:isolate; padding:90px 0 }
-canvas { position:absolute; inset:0 -6% 0 auto; width:65%; height:100%; z-index:-1; background:radial-gradient(ellipse,#0c303b,transparent 68%) }
 small { font:13px Consolas,monospace; text-transform:uppercase; letter-spacing:1.4px }
 h1 { margin:20px 0 10px; font-size:clamp(50px,7vw,100px); letter-spacing:-.065em; line-height:1 }
 strong { font:24px 'Microsoft YaHei',sans-serif; letter-spacing:.3em }
 p { color:#abbac5; font-size:18px; line-height:1.7; max-width:760px; margin:10px 0 36px }
 article p { max-width:min(47%,490px); margin:26px 0 32px }
 b { color:white; font-weight:500 }
-article div { justify-content:flex-start; gap:10px }
+article>div { justify-content:flex-start; gap:10px }
 article a,button { padding:11px 18px; border:1px solid #39434c; border-radius:24px; font:500 14px 'Segoe UI',sans-serif; background:#0b1118; cursor:pointer }
 article a:first-child,button[aria-pressed=true] { background:var(--mint); color:#08181a; border-color:transparent }
 button:hover,article a:hover { border-color:white }
@@ -27,17 +26,29 @@ h2 { font-size:clamp(28px,3vw,40px); letter-spacing:-.045em; margin:0 0 36px }
 button { padding:8px 15px }
 #list a { display:grid; grid-template-columns:22% 1fr auto; align-items:center; gap:24px; border-top:1px solid var(--line); padding:24px 0; font-size:20px; font-weight:600 }
 h3 { margin:10px 0; font-size:22px }
+.swim { position:absolute; width:55%; right:-4%; top:50%; margin:0; transform:translateY(-50%) }
+.scene { position:relative; background:radial-gradient(ellipse 50% 37% at 51% 37%,#0c3446,transparent) }
+.scene canvas { width:100%; aspect-ratio:3/2; display:block; cursor:crosshair; touch-action:pan-y pinch-zoom }
+.scene canvas:focus-visible { outline:1px solid var(--mint); outline-offset:2px; border-radius:12px }
+.motion { position:absolute; right:3%; top:0; background:transparent; color:#b4c7d7; border:0; padding:0; width:36px; height:36px; display:grid; place-items:center }
+.motion::before { content:''; width:4px; height:12px; border-inline:3px solid }
+.motion.paused::before { width:0; height:0; border:7px solid transparent; border-right:0; border-left:11px solid }
+.motion:hover { color:var(--mint) }
+.visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+@media(max-width:1000px){
+  article a { padding-inline:12px }
+}
 @media(max-width:800px){
   header,.heading { flex-direction:column; align-items:start; gap:16px }
   header { position:relative }
   #language { position:absolute; right:0; top:26px }
   #filters button { padding:8px 10px }
   nav { font-size:14px; gap:18px }
-  article { padding:40px 0 210px }
-  canvas { width:112%; height:220px; top:auto }
+  article { padding:40px 0 28px }
+  .swim { position:relative; width:min(110%,570px); left:50%; top:auto; transform:translateX(-50%); margin-top:16px }
   article p { max-width:none }
   article a { padding:10px; font-size:12px }
-  article div { gap:5px; flex-wrap:wrap }
+  article>div { gap:5px; flex-wrap:wrap }
   #list a { grid-template-columns:1fr auto; gap:10px; font-size:18px }
   #list small { grid-column:1/-1 }
   footer { flex-wrap:wrap }
