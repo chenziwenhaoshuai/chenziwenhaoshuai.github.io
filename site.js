@@ -1,8 +1,8 @@
 const papers = [
   ['Time series', 'ICLR 2027', 'TS-CAN: Time Series Forecasting via the Clifford Geometric Product', 'https://openreview.net/forum?id=ruus1Sc1Uq'],
-  ['Vision', 'Pattern Recognition 2027 · Online', 'Fuse Any Focus: Multi-focus Image Fusion via Focal Plane Segmentation', 'https://www.sciencedirect.com/science/article/pii/S0031320326022181'],
-  ['Time series', 'Neural Networks 2027 · Online', 'UniVQ: Vector Quantization is Effective for Unified Time Series Forecasting', 'https://www.sciencedirect.com/science/article/pii/S0893608026011597'],
-  ['Vision', 'Neural Networks 2027 · Online', 'Vision Transformers Need Zoomer: Efficient ViT with Categorical Attention Prior-Guided Zoom Adapter', 'https://www.sciencedirect.com/science/article/pii/S089360802600972X'],
+  ['Vision', 'Pattern Recognition 2027', 'Fuse Any Focus: Multi-focus Image Fusion via Focal Plane Segmentation', 'https://www.sciencedirect.com/science/article/pii/S0031320326022181'],
+  ['Time series', 'Neural Networks 2027', 'UniVQ: Vector Quantization is Effective for Unified Time Series Forecasting', 'https://www.sciencedirect.com/science/article/pii/S0893608026011597'],
+  ['Vision', 'Neural Networks 2027', 'Vision Transformers Need Zoomer: Efficient ViT with Categorical Attention Prior-Guided Zoom Adapter', 'https://www.sciencedirect.com/science/article/pii/S089360802600972X'],
   ['Time series', 'EMNLP 2025', 'TS-CLIP: Time Series Understanding by CLIP'],
   ['Vision', 'CVPR Workshop 2025', 'POLO: Pose Estimation with One-Stage Location-sensitive Coding'],
   ['Time series', 'IEEE TCE 2025', 'TBformer: Multi-Scale Transformer With Time-Behavior Attention for Multi-Modal Customer Churn Prediction', 'https://ieeexplore.ieee.org/document/10976249'],
@@ -27,7 +27,7 @@ function render() {
     link.href = url || 'https://scholar.google.com/scholar?q=' + encodeURIComponent(title);
     const label = document.createElement('small');
     label.textContent = document.documentElement.lang === 'zh-CN'
-      ? venue.replace('Online', '已上线').replace('Time series', '时间序列')
+      ? venue.replace('Time series', '时间序列')
       : venue;
     const arrow = document.createElement('span');
     arrow.textContent = '↗';
