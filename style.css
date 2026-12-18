@@ -5,8 +5,11 @@ header,footer,.heading,nav,header a,article>div,#filters { display:flex; align-i
 header,footer { padding:24px 0; font-size:15px }
 header>a { font-weight:700; gap:12px; font-size:19px }
 img { width:42px; height:42px; border-radius:50%; object-fit:cover; object-position:top }
-header>a img { position:relative; z-index:1; transform-origin:center; transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease }
-header>a:hover img, header>a:focus-visible img { transform:scale(1.3); box-shadow:0 0 0 2px #68f6cb80, 0 0 24px #68f6cb66 }
+header>a img { position:relative; z-index:2; transform-origin:left top; transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease }
+header>a:hover img, header>a:focus-visible img { transform:scale(3); box-shadow:0 0 0 2px #68f6cb80, 0 0 24px #68f6cb66 }
+header>a span { display:inline-block; white-space:nowrap; transform-origin:left center; transition:transform .35s cubic-bezier(.2,.8,.2,1), color .35s ease, text-shadow .35s ease }
+header>a:hover span, header>a:focus-visible span { transform:translateX(84px) scale(1.6); color:var(--mint); text-shadow:0 0 22px #68f6cb70 }
+@media(max-width:800px){header>a:hover span,header>a:focus-visible span{transform:translateX(84px) scale(1.25)}}
 a { color:inherit; text-decoration:none }
 a:hover,span,small,section>a { color:var(--mint) }
 article { position:relative; isolation:isolate; padding:90px 0 }
